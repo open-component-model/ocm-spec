@@ -147,6 +147,8 @@ the resulting JSON structure is serialized using [RFC 8785 (JCS)](https://www.rf
 - No whitespace between tokens
   The resulting byte sequence is the normalized form used for digest calculation.
 
+Entries with a `null` value are kept, so a signing-relevant label with `value: null` is serialized as `"value":null`.
+
 ### Example
 
 Given this component descriptor (v2 serialization):
@@ -247,7 +249,7 @@ defaulting, with one difference in label handling:
   except that `version` is excluded from each of them.
 
 Its output is therefore byte-identical to `jsonNormalisationV3` only for component descriptors in which no label
-carries a `version`.
+carries a `version` and no entry has a `null` value (see [`jsonNormalisationV4alpha2`](#jsonnormalisationv4alpha2)).
 
 ## `jsonNormalisationV4alpha2`
 
@@ -258,9 +260,12 @@ carries a `version`.
 the same input. It applies the rules of `jsonNormalisationV3` as documented above, including the
 [Reference Rules](#reference-rules): reference labels are included unfiltered, with all their fields.
 
-The only known exception is the `merge` attribute of reference labels: implementations whose component descriptor
-model does not carry it cannot reproduce a `jsonNormalisationV3` digest over a reference label that sets `merge`.
-Such a digest fails verification; it is never accepted.
+There are two known exceptions. The first is the `merge` attribute of reference labels: implementations whose component
+descriptor model does not carry it cannot reproduce a `jsonNormalisationV3` digest over a reference label that sets
+`merge`. Such a digest fails verification; it is never accepted.
+
+The second is an entry with a `null` value, such as a signing-relevant label with `value: null`:
+`jsonNormalisationV3` keeps it (see [Serialization](#serialization)), `jsonNormalisationV4alpha2` omits it.
 
 ## `jsonNormalisationV4alpha3`
 
@@ -281,7 +286,8 @@ Reference labels are therefore treated like all other labels: only labels with `
 
 - Every digest records the normalization algorithm it was computed with, and MUST be verified with that algorithm. A
   component version and the component versions it references MAY use different algorithms.
-- When a digest references `jsonNormalisationV3`, implementations SHOULD compute it with `jsonNormalisationV4alpha2`.
+- When a digest references `jsonNormalisationV3`, implementations SHOULD compute it with `jsonNormalisationV4alpha2`,
+  keeping entries with a `null` value, so that the digest remains verifiable.
 - New signatures and component reference digests SHOULD use `jsonNormalisationV4alpha3`. `jsonNormalisationV1`
   SHOULD only be used to verify existing digests.
 
