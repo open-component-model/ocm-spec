@@ -1,17 +1,23 @@
 version = 1
 SPDX-PackageName = "ocm-spec"
-SPDX-PackageSupplier = "open-component-model-community@groups.linuxfoundation.org"
+SPDX-PackageSupplier = "open-component-model-tsc@lists.neonephos.org"
 SPDX-PackageDownloadLocation = "https://github.com/open-component-model/ocm-spec"
 SPDX-PackageComment = "This repository contains the Open Component Model (OCM) Specification and is\n governed by two licenses. The specification documents are licensed under the\n Community Specification License 1.0. Source code in this repository, including\n sample and reference code contained in the specification itself, is licensed\n under the Apache License, Version 2.0. In the event of any conflict between the\n two, the terms of the Community Specification License 1.0 apply.\n The Community Specification License 1.0 is identified on the SPDX License List\n as Community-Spec-1.0. Its full text is available in\n LICENSES/Community-Spec-1.0.txt and at\n https://github.com/CommunitySpecification/1.0.\n Attribution: under Section 1.2 of the Community Specification License 1.0,\n anyone exercising the copyright license must include attribution to the Working\n Group in any derivative work based on materials developed by the Working Group.\n That attribution must include, at minimum, the material's name, version number,\n and the source from where the materials were retrieved. Attribution is not\n required for implementations of the Specification.\n Patents: the patent grants in Section 2.1 extend only to Licensees that have\n indicated their acceptance of the license, as set out in Section 2.1.3 - for\n source code distributions, by including the license in the root directory of\n the source code with the Implementation; for non-source distributions, by\n including it in the documentation, legal notices, via notice in the software,\n and/or other written materials provided with the Implementation; or by issuing\n a pull request or commit to 3._Notices.md. License acceptances, withdrawals,\n and any Exclusion Notices made under Section 3 are recorded in 3._Notices.md."
 
 [[annotations]]
 path = "**"
 precedence = "aggregate"
-SPDX-FileCopyrightText = "Copyright Contributors to the Open Component Model project"
+SPDX-FileCopyrightText = "Copyright Open Component Model contributors."
 SPDX-License-Identifier = "Community-Spec-1.0"
 
 [[annotations]]
 path = "scripts/**"
 precedence = "override"
-SPDX-FileCopyrightText = "Copyright Contributors to the Open Component Model project"
+SPDX-FileCopyrightText = "Copyright Open Component Model contributors."
 SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = "1._Community_Specification_License-v1.md"
+precedence = "override"
+SPDX-FileCopyrightText = "Copyright 2020 Joint Development Foundation"
+SPDX-License-Identifier = "CC-BY-4.0"
